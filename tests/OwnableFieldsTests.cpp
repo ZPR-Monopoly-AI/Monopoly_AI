@@ -2,7 +2,7 @@
 #include "Field/Street.hpp"
 #include "Field/Station.hpp"
 #include "Field/Utility.hpp"
-#include <sstream>
+#include <strstream>
 
 using namespace Fields;
 
