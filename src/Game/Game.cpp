@@ -147,7 +147,7 @@ namespace Monopoly {
         movePlayer((players[currentPlayer].getPosition() + dice.first + dice.second) % 40);
     }
 
-    size_t Game::findNextPlayer() {
+    bool Game::findNextPlayer() {
         players[currentPlayer].checkIfBankrupt();
         int inGame = 0;
         for (const auto& player: players) {
@@ -158,14 +158,20 @@ namespace Monopoly {
 
         isFinished = inGame > 1 ? false : true;
 
+        if (isFinished) {
+            LOG(3, "Attempted to find a new player, while Game has ended");
+            return false;
+        }
+
         if (diceDoubleCounter > 0 && !players[currentPlayer].getIsBankrupt()) {
-            return currentPlayer;
+            return true;
         }
 
         diceDoubleCounter = 0;
 
         do {
             currentPlayer = ++currentPlayer % players.size();
+
             if (currentPlayer == 0) {
                 turnCounter++;
             }
@@ -195,7 +201,6 @@ namespace Monopoly {
 
     int Game::playerMortgageField(size_t& player, size_t& fieldPosition, bool unMortgage) {
         LOG(1, "Player trying to mortgage/unmortgage an OwnableField", player, fieldPosition);
-
         for (auto& field: fields) {
             if (field->getPosition() == fieldPosition) {
                 if (OwnableField* ownableField = dynamic_cast<OwnableField*>(field.get())) {

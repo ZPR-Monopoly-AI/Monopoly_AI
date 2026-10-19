@@ -1,4 +1,5 @@
 #pragma once
+
 #include <iostream>
 #include <vector>
 #include "Field/headers.hpp"
@@ -84,7 +85,7 @@ namespace Monopoly {
 
             // Game loop
             int getTurnCounter() const { return turnCounter; }
-            size_t findNextPlayer();
+            bool findNextPlayer();
             size_t getCurrentPlayerId() const { return players[currentPlayer].getPlayerId(); }
             bool useGetOutOfJailCard();
             bool checkIfPlayerIsBankrupt();
