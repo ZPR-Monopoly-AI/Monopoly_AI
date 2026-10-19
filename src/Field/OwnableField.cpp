@@ -12,17 +12,14 @@ namespace Fields {
     }
 
     int OwnableField::setOwner(const size_t newOwner) {
-        if (owned == false) {
+        // if (owned == false) {
             owner = newOwner;
             owned = true;
-
-            LOG(0, "OwnableField owner set", position, owner);
-
+            
             return purchasePrice;
-        }
-
-        LOG(2, "Attempted to change the owner of an owned OwnableField", position);
-        return 0;
+        // }
+        
+        // return 0;
     }
 
     int OwnableField::removeOwner() {
