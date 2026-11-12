@@ -41,7 +41,7 @@ TEST(GameTests, Constructor) {
 }
 
 TEST(GameTests, setEventCards) {
-    Game game;
+    TestGame game;
     ASSERT_EQ(game.getChances().length(), 16);
     ASSERT_EQ(game.getCommunityChests().length(), 16);
     EventCardContainer generatedChances;
@@ -51,12 +51,7 @@ TEST(GameTests, setEventCards) {
         throw (std::invalid_argument("File error (tests): cannot open eventCards.txt file"));
     }
     EventCard eventCard;
-    while(!file.eof()) {
-        file >> eventCard;
-        if (!file) {
-            throw std::invalid_argument("File read error (tests): deserialization failed");
-        }
-
+    while (file >> eventCard) {
         if (eventCard.getCardType() == CardType::chance) {
             generatedChances.addCard(eventCard);
         } else if (eventCard.getCardType() == CardType::communityChest) {
@@ -70,30 +65,30 @@ TEST(GameTests, setEventCards) {
     EventCardContainer gameChances = game.getChances();
     EventCardContainer gameCommunityChests = game.getCommunityChests();
     for (int i = 0; i < generatedChances.length(); i++) {
-        gameChances[i].getBankBalance() == generatedChances[i].getBankBalance();
-        gameChances[i].getCardId() == generatedChances[i].getCardId();
-        gameChances[i].getCardType() == generatedChances[i].getCardType();
-        gameChances[i].getEachPlayerBalance() == generatedChances[i].getEachPlayerBalance();
-        gameChances[i].getLocation() == generatedChances[i].getLocation();
-        gameChances[i].getMovementType() == generatedChances[i].getMovementType();
-        gameChances[i].getPerHotelBalance() == generatedChances[i].getPerHotelBalance();
-        gameChances[i].getPerHouseBalance() == generatedChances[i].getPerHouseBalance();
-        // gameChances[i].getText() == generatedChances[i].getText();
-        gameChances[i].isGetOutOfJailFree() == generatedChances[i].isGetOutOfJailFree();
-        gameChances[i].isGoFieldCollectable() == generatedChances[i].isGoFieldCollectable();
+        EXPECT_EQ(gameChances[i].getBankBalance(), generatedChances[i].getBankBalance());
+        EXPECT_EQ(gameChances[i].getCardId(), generatedChances[i].getCardId());
+        EXPECT_EQ(gameChances[i].getCardType(), generatedChances[i].getCardType());
+        EXPECT_EQ(gameChances[i].getEachPlayerBalance(), generatedChances[i].getEachPlayerBalance());
+        EXPECT_EQ(gameChances[i].getLocation(), generatedChances[i].getLocation());
+        EXPECT_EQ(gameChances[i].getMovementType(), generatedChances[i].getMovementType());
+        EXPECT_EQ(gameChances[i].getPerHotelBalance(), generatedChances[i].getPerHotelBalance());
+        EXPECT_EQ(gameChances[i].getPerHouseBalance(), generatedChances[i].getPerHouseBalance());
+        EXPECT_EQ(gameChances[i].getText(), generatedChances[i].getText());
+        EXPECT_EQ(gameChances[i].isGetOutOfJailFree(), generatedChances[i].isGetOutOfJailFree());
+        EXPECT_EQ(gameChances[i].isGoFieldCollectable(), generatedChances[i].isGoFieldCollectable());
     }
     for (int i = 0; i < generatedCommunityChests.length(); i++) {
-        gameCommunityChests[i].getBankBalance() == generatedCommunityChests[i].getBankBalance();
-        gameCommunityChests[i].getCardId() == generatedCommunityChests[i].getCardId();
-        gameCommunityChests[i].getCardType() == generatedCommunityChests[i].getCardType();
-        gameCommunityChests[i].getEachPlayerBalance() == generatedCommunityChests[i].getEachPlayerBalance();
-        gameCommunityChests[i].getLocation() == generatedCommunityChests[i].getLocation();
-        gameCommunityChests[i].getMovementType() == generatedCommunityChests[i].getMovementType();
-        gameCommunityChests[i].getPerHotelBalance() == generatedCommunityChests[i].getPerHotelBalance();
-        gameCommunityChests[i].getPerHouseBalance() == generatedCommunityChests[i].getPerHouseBalance();
-        // gameCommunityChests[i].getText() == generatedCommunityChests[i].getText();
-        gameCommunityChests[i].isGetOutOfJailFree() == generatedCommunityChests[i].isGetOutOfJailFree();
-        gameCommunityChests[i].isGoFieldCollectable() == generatedCommunityChests[i].isGoFieldCollectable();
+        EXPECT_EQ(gameCommunityChests[i].getBankBalance(), generatedCommunityChests[i].getBankBalance());
+        EXPECT_EQ(gameCommunityChests[i].getCardId(), generatedCommunityChests[i].getCardId());
+        EXPECT_EQ(gameCommunityChests[i].getCardType(), generatedCommunityChests[i].getCardType());
+        EXPECT_EQ(gameCommunityChests[i].getEachPlayerBalance(), generatedCommunityChests[i].getEachPlayerBalance());
+        EXPECT_EQ(gameCommunityChests[i].getLocation(), generatedCommunityChests[i].getLocation());
+        EXPECT_EQ(gameCommunityChests[i].getMovementType(), generatedCommunityChests[i].getMovementType());
+        EXPECT_EQ(gameCommunityChests[i].getPerHotelBalance(), generatedCommunityChests[i].getPerHotelBalance());
+        EXPECT_EQ(gameCommunityChests[i].getPerHouseBalance(), generatedCommunityChests[i].getPerHouseBalance());
+        EXPECT_EQ(gameCommunityChests[i].getText(), generatedCommunityChests[i].getText());
+        EXPECT_EQ(gameCommunityChests[i].isGetOutOfJailFree(), generatedCommunityChests[i].isGetOutOfJailFree());
+        EXPECT_EQ(gameCommunityChests[i].isGoFieldCollectable(), generatedCommunityChests[i].isGoFieldCollectable());
     }
 }
 
@@ -240,7 +235,9 @@ TEST(GameTests, diceDouble) {
     game.setNextRoll(3, 3);
     game.rollDice();
     gamePlayers = game.getPlayers();
+    ASSERT_EQ(game.getDice(), std::pair(3, 3));
     ASSERT_EQ(gamePlayers[0].getPosition(), 6);
+    ASSERT_EQ(game.getDiceDoubleCounter(), 1);
     game.findNextPlayer();
 
     ASSERT_EQ(game.getCurrentPlayerId(), 1);
@@ -248,6 +245,7 @@ TEST(GameTests, diceDouble) {
     game.rollDice();
     gamePlayers = game.getPlayers();
     ASSERT_EQ(gamePlayers[0].getPosition(), 8);
+    ASSERT_EQ(game.getDiceDoubleCounter(), 2);
     game.findNextPlayer();
 
     // JAIL
@@ -256,6 +254,8 @@ TEST(GameTests, diceDouble) {
     game.rollDice();
     gamePlayers = game.getPlayers();
     ASSERT_EQ(gamePlayers[0].getPosition(), 10);
+    ASSERT_EQ(gamePlayers[0].getInJailRounds(), 3);
+    ASSERT_EQ(game.getDiceDoubleCounter(), 0);
     game.findNextPlayer();
 
     ASSERT_EQ(game.getCurrentPlayerId(), 2);
@@ -294,6 +294,37 @@ TEST(GameTests, diceDouble) {
     game.findNextPlayer();
 
     ASSERT_EQ(game.getCurrentPlayerId(), 2);
+}
+
+TEST(GameTests, turnOrderAndTurnCounter) {
+    TestGame game;
+    Player firstPlayer(1, "test1", Token::cat);
+    Player secondPlayer(2, "test2", Token::penguin);
+    game.addPlayer(firstPlayer);
+    game.addPlayer(secondPlayer);
+
+    game.setNextRoll(2, 2);
+    game.rollDice();
+    ASSERT_EQ(game.getPlayers()[0].getPosition(), 4);
+    ASSERT_EQ(game.getDiceDoubleCounter(), 1);
+    EXPECT_TRUE(game.findNextPlayer());
+    ASSERT_EQ(game.getCurrentPlayerId(), 1);
+    ASSERT_EQ(game.getTurnCounter(), 0);
+
+    game.setNextRoll(1, 3);
+    game.rollDice();
+    ASSERT_EQ(game.getPlayers()[0].getPosition(), 8);
+    ASSERT_EQ(game.getDiceDoubleCounter(), 0);
+    EXPECT_TRUE(game.findNextPlayer());
+    ASSERT_EQ(game.getCurrentPlayerId(), 2);
+    ASSERT_EQ(game.getTurnCounter(), 0);
+
+    game.setNextRoll(1, 2);
+    game.rollDice();
+    ASSERT_EQ(game.getPlayers()[1].getPosition(), 3);
+    EXPECT_FALSE(game.findNextPlayer());
+    ASSERT_EQ(game.getCurrentPlayerId(), 1);
+    ASSERT_EQ(game.getTurnCounter(), 1);
 }
 
 TEST(GameTests, GoOnOwnableFieldAndPurchaseItMortgageAndSell) {
@@ -706,7 +737,6 @@ TEST(GameTests, executeEventCard) {
     currentEventCard = communityChests[14];
     ASSERT_EQ(game.getCurrentEvent().getCardId(), currentEventCard.getCardId());
     ASSERT_EQ(game.getCurrentEvent().getCardType(), currentEventCard.getCardType());
-    // ASSERT_EQ(gamePlayers[1].getPosition(), 39);
-    // ASSERT_EQ(gamePlayers[1].getBalance(), 700);
-    // niby teraz position = 9
+    ASSERT_EQ(gamePlayers[1].getPosition(), 39);
+    ASSERT_EQ(gamePlayers[1].getBalance(), 500);
 }
