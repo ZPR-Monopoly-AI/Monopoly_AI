@@ -1,0 +1,71 @@
+image: gcc
+
+stages:
+  - build
+  - test
+  - deploy
+
+build:linux:
+  stage: build
+  tags:
+    - linux
+  before_script:
+    - apt update && apt -y install make autoconf cmake doxygen
+  script:
+    - cmake -B build -S .
+    - cd build
+    - make
+  artifacts:
+    expire_in: 2 hrs
+    paths:
+      - build/
+
+build:windows:
+  stage: build
+  tags:
+    - windows
+  script:
+    - '"C:\Program Files\CMake\bin\cmake.exe" -B build -S . -G "Visual Studio 15 2017 Win64" -DBUILD_LIBTIFF=ON'
+    - '"C:\Program Files\CMake\bin\cmake.exe"  --build build --config Release --target ALL_BUILD'
+  artifacts:
+    expire_in: 2 hrs
+    paths:
+      - build/
+
+test:linux:
+  stage: test
+  tags:
+    - linux
+  script:
+    - ./build/test/unit_test
+  dependencies:
+    - build:linux
+
+build:docker:
+  stage: deploy
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  image: docker:stable
+  services:
+    - docker:dind
+  script:
+    - docker login -u gitlab-ci-token -p $CI_JOB_TOKEN $CI_REGISTRY
+    - docker build -t $CI_REGISTRY_IMAGE .
+    - docker push $CI_REGISTRY_IMAGE
+  dependencies:
+    - build:linux
+
+pages:
+  stage: deploy
+  tags:
+    - linux
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  before_script:
+    - apt update && apt -y install doxygen
+  script:
+    - doxygen Doxyfile
+    - mv docs/html/ public/
+  artifacts:
+    paths:
+      - public
