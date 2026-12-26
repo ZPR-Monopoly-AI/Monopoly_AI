@@ -68,11 +68,11 @@ inline Logger& logger() {
     return logger;
 }
 
-#define LOG(level, messages...) \
+#define LOG(level, ...) \
     logger().log( \
         level, \
         __func__, \
         __LINE__, \
-        messages \
+        __VA_ARGS__ \
     );
 
