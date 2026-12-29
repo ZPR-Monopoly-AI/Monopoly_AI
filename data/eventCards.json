@@ -1,0 +1,258 @@
+[
+    {
+        "cardId": 0,
+        "type": "chance",
+        "description": "",
+        "effect": {
+            "kind": ""
+        }
+    },
+    {
+        "cardId": 1,
+        "type": "chance",
+        "description": "",
+        "effect": {
+            "kind": ""
+        }
+    },
+    {
+        "cardId": 2,
+        "type": "chance",
+        "description": "",
+        "effect": {
+            "kind": ""
+        }
+    },
+    {
+        "cardId": 3,
+        "type": "chance",
+        "description": "",
+        "effect": {
+            "kind": ""
+        }
+    },
+    {
+        "cardId": 4,
+        "type": "chance",
+        "description": "",
+        "effect": {
+            "kind": ""
+        }
+    },
+    {
+        "cardId": 5,
+        "type": "chance",
+        "description": "",
+        "effect": {
+            "kind": ""
+        }
+    },
+    {
+        "cardId": 6,
+        "type": "chance",
+        "description": "",
+        "effect": {
+            "kind": ""
+        }
+    },
+    {
+        "cardId": 7,
+        "type": "chance",
+        "description": "",
+        "effect": {
+            "kind": ""
+        }
+    },
+    {
+        "cardId": 8,
+        "type": "chance",
+        "description": "",
+        "effect": {
+            "kind": ""
+        }
+    },
+    {
+        "cardId": 9,
+        "type": "chance",
+        "description": "",
+        "effect": {
+            "kind": ""
+        }
+    },
+    {
+        "cardId": 10,
+        "type": "chance",
+        "description": "",
+        "effect": {
+            "kind": ""
+        }
+    },
+    {
+        "cardId": 11,
+        "type": "chance",
+        "description": "",
+        "effect": {
+            "kind": ""
+        }
+    },
+    {
+        "cardId": 12,
+        "type": "chance",
+        "description": "",
+        "effect": {
+            "kind": ""
+        }
+    },
+    {
+        "cardId": 13,
+        "type": "chance",
+        "description": "",
+        "effect": {
+            "kind": ""
+        }
+    },
+    {
+        "cardId": 14,
+        "type": "chance",
+        "description": "",
+        "effect": {
+            "kind": ""
+        }
+    },
+    {
+        "cardId": 15,
+        "type": "chance",
+        "description": "",
+        "effect": {
+            "kind": ""
+        }
+    },
+    {
+        "cardId": 16,
+        "type": "communityChest",
+        "description": "",
+        "effect": {
+            "kind": ""
+        }
+    },
+    {
+        "cardId": 17,
+        "type": "communityChest",
+        "description": "",
+        "effect": {
+            "kind": ""
+        }
+    },
+    {
+        "cardId": 18,
+        "type": "communityChest",
+        "description": "",
+        "effect": {
+            "kind": ""
+        }
+    },
+    {
+        "cardId": 19,
+        "type": "communityChest",
+        "description": "",
+        "effect": {
+            "kind": ""
+        }
+    },
+    {
+        "cardId": 20,
+        "type": "communityChest",
+        "description": "",
+        "effect": {
+            "kind": ""
+        }
+    },
+    {
+        "cardId": 21,
+        "type": "communityChest",
+        "description": "",
+        "effect": {
+            "kind": ""
+        }
+    },
+    {
+        "cardId": 22,
+        "type": "communityChest",
+        "description": "",
+        "effect": {
+            "kind": ""
+        }
+    },
+    {
+        "cardId": 23,
+        "type": "communityChest",
+        "description": "",
+        "effect": {
+            "kind": ""
+        }
+    },
+    {
+        "cardId": 24,
+        "type": "communityChest",
+        "description": "",
+        "effect": {
+            "kind": ""
+        }
+    },
+    {
+        "cardId": 25,
+        "type": "communityChest",
+        "description": "",
+        "effect": {
+            "kind": ""
+        }
+    },
+    {
+        "cardId": 26,
+        "type": "communityChest",
+        "description": "",
+        "effect": {
+            "kind": ""
+        }
+    },
+    {
+        "cardId": 27,
+        "type": "communityChest",
+        "description": "",
+        "effect": {
+            "kind": ""
+        }
+    },
+    {
+        "cardId": 28,
+        "type": "communityChest",
+        "description": "",
+        "effect": {
+            "kind": ""
+        }
+    },
+    {
+        "cardId": 29,
+        "type": "communityChest",
+        "description": "",
+        "effect": {
+            "kind": ""
+        }
+    },
+    {
+        "cardId": 30,
+        "type": "communityChest",
+        "description": "",
+        "effect": {
+            "kind": ""
+        }
+    },
+    {
+        "cardId": 31,
+        "type": "communityChest",
+        "description": "",
+        "effect": {
+            "kind": ""
+        }
+    }
+]
