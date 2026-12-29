@@ -22,6 +22,13 @@ enable_testing()
 include_directories(${PROJECT_SOURCE_DIR}/include)
 include_directories(${PROJECT_BINARY_DIR}/include)
 
+FetchContent_Declare(
+    json
+    URL https://github.com/nlohmann/json/releases/download/v3.12.0/json.tar.xz
+    DOWNLOAD_EXTRACT_TIMESTAMP TRUE
+)
+FetchContent_MakeAvailable(json)
+
 add_compile_definitions(fieldsPath="${CMAKE_CURRENT_SOURCE_DIR}/data/fields.txt")
 add_compile_definitions(eventCardsPath="${CMAKE_CURRENT_SOURCE_DIR}/data/eventCards.txt")
 add_compile_definitions(savePath="${CMAKE_CURRENT_SOURCE_DIR}/saves/save.txt")
