@@ -2,257 +2,318 @@
     {
         "cardId": 0,
         "type": "chance",
-        "description": "",
+        "description": "Otrzymujesz 200 zł – nagroda za wygranie konkursu piękności.",
         "effect": {
-            "kind": ""
+            "kind": "bankBalance",
+            "bankBalanceType": "bank",
+            "value": 200
         }
     },
     {
         "cardId": 1,
         "type": "chance",
-        "description": "",
+        "description": "Zapłać 50 zł – opłata za wizytę u lekarza.",
         "effect": {
-            "kind": ""
+            "kind": "bankBalance",
+            "bankBalanceType": "bank",
+            "value": -50
         }
     },
     {
         "cardId": 2,
         "type": "chance",
-        "description": "",
+        "description": "Otrzymujesz 100 zł – zwrot podatku dochodowego.",
         "effect": {
-            "kind": ""
+            "kind": "bankBalance",
+            "bankBalanceType": "bank",
+            "value": 100
         }
     },
     {
         "cardId": 3,
         "type": "chance",
-        "description": "",
+        "description": "Zapłać 100 zł – składka na ubezpieczenie społeczne.",
         "effect": {
-            "kind": ""
+            "kind": "bankBalance",
+            "bankBalanceType": "bank",
+            "value": -100
         }
     },
     {
         "cardId": 4,
         "type": "chance",
-        "description": "",
+        "description": "Otrzymujesz 25 zł – dywidenda z inwestycji.",
         "effect": {
-            "kind": ""
+            "kind": "bankBalance",
+            "bankBalanceType": "bank",
+            "value": 25
         }
     },
     {
         "cardId": 5,
         "type": "chance",
-        "description": "",
+        "description": "Zapłać 150 zł – opłata za naprawę dachu.",
         "effect": {
-            "kind": ""
+            "kind": "bankBalance",
+            "bankBalanceType": "bank",
+            "value": -150
         }
     },
     {
         "cardId": 6,
         "type": "chance",
-        "description": "",
+        "description": "Idź do więzienia. Przejdź bezpośrednio do więzienia. Nie przechodź przez START. Nie pobieraj 200 zł.",
         "effect": {
-            "kind": ""
+            "kind": "movement",
+            "movementType": "absolute",
+            "value": 10
         }
     },
     {
         "cardId": 7,
         "type": "chance",
-        "description": "",
+        "description": "Wyjdź bezpłatnie z więzienia.",
         "effect": {
-            "kind": ""
+            "kind": "getOutOfJail"
         }
     },
     {
         "cardId": 8,
         "type": "chance",
-        "description": "",
+        "description": "Otrzymujesz 10 zł – prezent urodzinowy od każdego gracza.",
         "effect": {
-            "kind": ""
+            "kind": "bankBalance",
+            "bankBalanceType": "players",
+            "value": 10
         }
     },
     {
         "cardId": 9,
         "type": "chance",
-        "description": "",
+        "description": "Zapłać 40 zł – opłata za usługi komunalne.",
         "effect": {
-            "kind": ""
+            "kind": "bankBalance",
+            "bankBalanceType": "bank",
+            "value": -40
         }
     },
     {
         "cardId": 10,
         "type": "chance",
-        "description": "",
+        "description": "Znaleziona portmonetka – otrzymujesz 20 zł.",
         "effect": {
-            "kind": ""
+            "kind": "bankBalance",
+            "bankBalanceType": "bank",
+            "value": 20
         }
     },
     {
         "cardId": 11,
         "type": "chance",
-        "description": "",
+        "description": "Zapłać za wizytę u dentysty – 75 zł.",
         "effect": {
-            "kind": ""
+            "kind": "bankBalance",
+            "bankBalanceType": "bank",
+            "value": -75
         }
     },
     {
         "cardId": 12,
         "type": "chance",
-        "description": "",
+        "description": "Zwróć pieniądze za zagubiony bilet – 25 zł.",
         "effect": {
-            "kind": ""
+            "kind": "bankBalance",
+            "bankBalanceType": "bank",
+            "value": -25
         }
     },
     {
         "cardId": 13,
         "type": "chance",
-        "description": "",
+        "description": "Dziedziczysz 100 zł.",
         "effect": {
-            "kind": ""
+            "kind": "bankBalance",
+            "bankBalanceType": "bank",
+            "value": 100
         }
     },
     {
         "cardId": 14,
         "type": "chance",
-        "description": "",
+        "description": "Płacisz 50 zł za udział w zbiórce charytatywnej.",
         "effect": {
-            "kind": ""
+            "kind": "bankBalance",
+            "bankBalanceType": "bank",
+            "value": -50
         }
     },
     {
         "cardId": 15,
         "type": "chance",
-        "description": "",
+        "description": "Rachunek za energię – zapłać 150 zł.",
         "effect": {
-            "kind": ""
+            "kind": "bankBalance",
+            "bankBalanceType": "bank",
+            "value": -150
         }
     },
     {
         "cardId": 16,
         "type": "communityChest",
-        "description": "",
+        "description": "Idź do więzienia. Przejdź bezpośrednio do więzienia. Nie przechodź przez START. Nie pobieraj 200 zł.",
         "effect": {
-            "kind": ""
+            "kind": "movement",
+            "movementType": "absolute",
+            "value": 10
         }
     },
     {
         "cardId": 17,
         "type": "communityChest",
-        "description": "",
+        "description": "Wyjdź bezpłatnie z więzienia.",
         "effect": {
-            "kind": ""
+            "kind": "getOutOfJail"
         }
     },
     {
         "cardId": 18,
         "type": "communityChest",
-        "description": "",
+        "description": "Idź na pole START. Pobierz 200 zł.",
         "effect": {
-            "kind": ""
+            "kind": "movement",
+            "movementType": "absolute",
+            "value": 0
         }
     },
     {
         "cardId": 19,
         "type": "communityChest",
-        "description": "",
+        "description": "Idź na Aleje Jerozolimskie. Jeśli przejdziesz przez START, pobierz 200 zł.",
         "effect": {
-            "kind": ""
+            "kind": "movement",
+            "movementType": "relativeForward",
+            "value": 34
         }
     },
     {
         "cardId": 20,
         "type": "communityChest",
-        "description": "",
+        "description": "Idź na dworzec wschodni.",
         "effect": {
-            "kind": ""
+            "kind": "movement",
+            "movementType": "relativeForward",
+            "value": 25
         }
     },
     {
         "cardId": 21,
         "type": "communityChest",
-        "description": "",
+        "description": "Idź na Obozową.",
         "effect": {
-            "kind": ""
+            "kind": "movement",
+            "movementType": "relativeForward",
+            "value": 16
         }
     },
     {
         "cardId": 22,
         "type": "communityChest",
-        "description": "",
+        "description": "Zapłać 15 zł za ubezpieczenie samochodu.",
         "effect": {
-            "kind": ""
+            "kind": "bankBalance",
+            "bankBalanceType": "bank",
+            "value": -15
         }
     },
     {
         "cardId": 23,
         "type": "communityChest",
-        "description": "",
+        "description": "Zapłać 150 zł za remont generalny wszystkich swoich nieruchomości.",
         "effect": {
-            "kind": ""
+            "kind": "bankBalance",
+            "bankBalanceType": "bank",
+            "value": -150
         }
     },
     {
         "cardId": 24,
         "type": "communityChest",
-        "description": "",
+        "description": "Twoje udziały przyniosły zysk. Otrzymujesz 50 zł.",
         "effect": {
-            "kind": ""
+            "kind": "bankBalance",
+            "bankBalanceType": "bank",
+            "value": 50
         }
     },
     {
         "cardId": 25,
         "type": "communityChest",
-        "description": "",
+        "description": "Zostałeś wybrany przewodniczącym rady nadzorczej. Zapłać każdemu graczowi po 50 zł.",
         "effect": {
-            "kind": ""
+            "kind": "bankBalance",
+            "bankBalanceType": "players",
+            "value": -50
         }
     },
     {
         "cardId": 26,
         "type": "communityChest",
-        "description": "",
+        "description": "Idź na Stalową.",
         "effect": {
-            "kind": ""
+            "kind": "movement",
+            "movementType": "relativeForward",
+            "value": 3
         }
     },
     {
         "cardId": 27,
         "type": "communityChest",
-        "description": "",
+        "description": "Idź na pole Elektrownia. Nie przechodź przez START. Nie pobieraj 200 zł.",
         "effect": {
-            "kind": ""
+            "kind": "movement",
+            "movementType": "absolute",
+            "value": 12
         }
     },
     {
         "cardId": 28,
         "type": "communityChest",
-        "description": "",
+        "description": "Zapłać 40 zł za każdy dom i 115 zł za każdy hotel.",
         "effect": {
-            "kind": ""
+            "kind": "bankBalance",
+            "bankBalanceType": "estates",
+            "house": -40,
+            "hotel": -115
         }
     },
     {
         "cardId": 29,
         "type": "communityChest",
-        "description": "",
+        "description": "Idź na Nowy Świat.",
         "effect": {
-            "kind": ""
+            "kind": "movement",
+            "movementType": "relativeForward",
+            "value": 29
         }
     },
     {
         "cardId": 30,
         "type": "communityChest",
-        "description": "",
+        "description": "Cofnij o 3 pola.",
         "effect": {
-            "kind": ""
+            "kind": "movement",
+            "movementType": "relativeBackward",
+            "value": 3
         }
     },
     {
         "cardId": 31,
         "type": "communityChest",
-        "description": "",
+        "description": "Sprzedajesz akcje – otrzymujesz 100 zł.",
         "effect": {
-            "kind": ""
+            "kind": "bankBalance",
+            "bankBalanceType": "bank",
+            "value": 100
         }
     }
 ]
