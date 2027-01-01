@@ -1,0 +1,490 @@
+[
+    {
+        "fieldId": 0,
+        "effect": {
+            "kind": "startField"
+        }
+    },
+    {
+        "fieldId": 1,
+        "effect": {
+            "kind": "street",
+            "name": "Konopacka",
+            "purchasePrice": 60,
+            "rents": [
+                2,
+                10,
+                30,
+                90,
+                160,
+                250
+            ],
+            "color": "Brown"
+        }
+    },
+    {
+        "fieldId": 2,
+        "effect": {
+            "kind": "communityChestField"
+        }
+    },
+    {
+        "fieldId": 3,
+        "effect": {
+            "kind": "street",
+            "name": "Stalowa",
+            "purchasePrice": 60,
+            "rents": [
+                4,
+                20,
+                60,
+                180,
+                320,
+                450
+            ],
+            "color": "Brown"
+        }
+    },
+    {
+        "fieldId": 4,
+        "effect": {
+            "kind": "incomeTax"
+        }
+    },
+    {
+        "fieldId": 5,
+        "effect": {
+            "kind": "station",
+            "name": "Dworzec Zachodni"
+        }
+    },
+    {
+        "fieldId": 6,
+        "effect": {
+            "kind": "street",
+            "name": "Radzymińska",
+            "purchasePrice": 100,
+            "rents": [
+                6,
+                30,
+                90,
+                270,
+                400,
+                550
+            ],
+            "color": "Lightblue"
+        }
+    },
+    {
+        "fieldId": 7,
+        "effect": {
+            "kind": "chanceField"
+        }
+    },
+    {
+        "fieldId": 8,
+        "effect": {
+            "kind": "street",
+            "name": "Jagiellońska",
+            "purchasePrice": 100,
+            "rents": [
+                6,
+                30,
+                90,
+                270,
+                400,
+                550
+            ],
+            "color": "Lightblue"
+        }
+    },
+    {
+        "fieldId": 9,
+        "effect": {
+            "kind": "street",
+            "name": "Targowa",
+            "purchasePrice": 120,
+            "rents": [
+                8,
+                40,
+                100,
+                300,
+                450,
+                600
+            ],
+            "color": "Lightblue"
+        }
+    },
+    {
+        "fieldId": 10,
+        "effect": {
+            "kind": "jail"
+        }
+    },
+    {
+        "fieldId": 11,
+        "effect": {
+            "kind": "street",
+            "name": "Płowiecka",
+            "purchasePrice": 140,
+            "rents": [
+                10,
+                50,
+                150,
+                450,
+                625,
+                750
+            ],
+            "color": "Pink"
+        }
+    },
+    {
+        "fieldId": 12,
+        "effect": {
+            "kind": "utility",
+            "name": "Elektrownia"
+        }
+    },
+    {
+        "fieldId": 13,
+        "effect": {
+            "kind": "street",
+            "name": "Marsa",
+            "purchasePrice": 140,
+            "rents": [
+                10,
+                50,
+                150,
+                450,
+                625,
+                750
+            ],
+            "color": "Pink"
+        }
+    },
+    {
+        "fieldId": 14,
+        "effect": {
+            "kind": "street",
+            "name": "Grochowska",
+            "purchasePrice": 160,
+            "rents": [
+                12,
+                60,
+                180,
+                500,
+                700,
+                900
+            ],
+            "color": "Pink"
+        }
+    },
+    {
+        "fieldId": 15,
+        "effect": {
+            "kind": "station",
+            "name": "Dworzec Gdański"
+        }
+    },
+    {
+        "fieldId": 16,
+        "effect": {
+            "kind": "street",
+            "name": "Obozowa",
+            "purchasePrice": 180,
+            "rents": [
+                14,
+                70,
+                200,
+                550,
+                750,
+                950
+            ],
+            "color": "Orange"
+        }
+    },
+    {
+        "fieldId": 17,
+        "effect": {
+            "kind": "communityChestField"
+        }
+    },
+    {
+        "fieldId": 18,
+        "effect": {
+            "kind": "street",
+            "name": "Górczewska",
+            "purchasePrice": 180,
+            "rents": [
+                14,
+                70,
+                200,
+                550,
+                750,
+                950
+            ],
+            "color": "Orange"
+        }
+    },
+    {
+        "fieldId": 19,
+        "effect": {
+            "kind": "street",
+            "name": "Wolska",
+            "purchasePrice": 200,
+            "rents": [
+                16,
+                80,
+                220,
+                600,
+                800,
+                1000
+            ],
+            "color": "Orange"
+        }
+    },
+    {
+        "fieldId": 20,
+        "effect": {
+            "kind": "parking"
+        }
+    },
+    {
+        "fieldId": 21,
+        "effect": {
+            "kind": "street",
+            "name": "Mickiewicza",
+            "purchasePrice": 220,
+            "rents": [
+                18,
+                90,
+                250,
+                700,
+                875,
+                1050
+            ],
+            "color": "Red"
+        }
+    },
+    {
+        "fieldId": 22,
+        "effect": {
+            "kind": "chanceField"
+        }
+    },
+    {
+        "fieldId": 23,
+        "effect": {
+            "kind": "street",
+            "name": "Słowackiego",
+            "purchasePrice": 220,
+            "rents": [
+                18,
+                90,
+                250,
+                700,
+                875,
+                1050
+            ],
+            "color": "Red"
+        }
+    },
+    {
+        "fieldId": 24,
+        "effect": {
+            "kind": "street",
+            "name": "Plac Wilsona",
+            "purchasePrice": 240,
+            "rents": [
+                20,
+                100,
+                300,
+                750,
+                925,
+                1100
+            ],
+            "color": "Red"
+        }
+    },
+    {
+        "fieldId": 25,
+        "effect": {
+            "kind": "station",
+            "name": "Dworzec Wschodni"
+        }
+    },
+    {
+        "fieldId": 26,
+        "effect": {
+            "kind": "street",
+            "name": "Świętokrzyska",
+            "purchasePrice": 260,
+            "rents": [
+                22,
+                110,
+                330,
+                800,
+                975,
+                1150
+            ],
+            "color": "Yellow"
+        }
+    },
+    {
+        "fieldId": 27,
+        "effect": {
+            "kind": "street",
+            "name": "Krakowskie Przedmieście",
+            "purchasePrice": 260,
+            "rents": [
+                22,
+                110,
+                330,
+                800,
+                975,
+                1150
+            ],
+            "color": "Yellow"
+        }
+    },
+    {
+        "fieldId": 28,
+        "effect": {
+            "kind": "utility",
+            "name": "Wodociągi"
+        }
+    },
+    {
+        "fieldId": 29,
+        "effect": {
+            "kind": "street",
+            "name": "Nowy Świat",
+            "purchasePrice": 280,
+            "rents": [
+                24,
+                120,
+                360,
+                850,
+                1025,
+                1200
+            ],
+            "color": "Yellow"
+        }
+    },
+    {
+        "fieldId": 30,
+        "effect": {
+            "kind": "goToJail"
+        }
+    },
+    {
+        "fieldId": 31,
+        "effect": {
+            "kind": "street",
+            "name": "Plac Trzech Krzyży",
+            "purchasePrice": 300,
+            "rents": [
+                26,
+                130,
+                390,
+                900,
+                1100,
+                1275
+            ],
+            "color": "Green"
+        }
+    },
+    {
+        "fieldId": 32,
+        "effect": {
+            "kind": "street",
+            "name": "Marszałkowska",
+            "purchasePrice": 300,
+            "rents": [
+                26,
+                130,
+                390,
+                900,
+                1100,
+                1275
+            ],
+            "color": "Green"
+        }
+    },
+    {
+        "fieldId": 33,
+        "effect": {
+            "kind": "communityChestField"
+        }
+    },
+    {
+        "fieldId": 34,
+        "effect": {
+            "kind": "street",
+            "name": "Aleje Jerozolimskie",
+            "purchasePrice": 320,
+            "rents": [
+                28,
+                150,
+                450,
+                1000,
+                1200,
+                1400
+            ],
+            "color": "Green"
+        }
+    },
+    {
+        "fieldId": 35,
+        "effect": {
+            "kind": "station",
+            "name": "Dworzec Centralny"
+        }
+    },
+    {
+        "fieldId": 36,
+        "effect": {
+            "kind": "chanceField"
+        }
+    },
+    {
+        "fieldId": 37,
+        "effect": {
+            "kind": "street",
+            "name": "Belwederska",
+            "purchasePrice": 350,
+            "rents": [
+                35,
+                175,
+                500,
+                1100,
+                1300,
+                1500
+            ],
+            "color": "Darkblue"
+        }
+    },
+    {
+        "fieldId": 38,
+        "effect": {
+            "kind": "luxuryTax"
+        }
+    },
+    {
+        "fieldId": 39,
+        "effect": {
+            "kind": "street",
+            "name": "Aleje Ujazdowskie",
+            "purchasePrice": 400,
+            "rents": [
+                50,
+                200,
+                600,
+                1400,
+                1700,
+                2000
+            ],
+            "color": "Darkblue"
+        }
+    }
+]
