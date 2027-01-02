@@ -5,12 +5,8 @@ namespace Fields {
     class EventField: public Field {
         public:
             EventField() = default;
-            EventField(int position): Field(position) {}
+            explicit EventField(int position): Field(position) {}
+            explicit EventField(const nlohmann::json& data): Field(data) {}
             virtual TYPE getInfo() const = 0;
-            virtual ~EventField() = default;
-            friend std::istream& operator>>(std::istream& is, EventField& eventField) {
-                is >> eventField.position;
-                return is;
-            }
     };
 }

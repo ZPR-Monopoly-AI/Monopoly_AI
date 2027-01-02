@@ -28,6 +28,5 @@ namespace Fields {
             int getPosition() { return position; }
             virtual TYPE getInfo() const = 0;
             virtual std::unique_ptr<Field> clone() const = 0;
-            virtual ~Field() = default;
     };
 }

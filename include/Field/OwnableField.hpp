@@ -31,7 +31,6 @@ namespace Fields {
             int removeOwner();
             void setTrespassingFee(int newRent) { trespassingFee = newRent; }
             virtual std::string save() const;
-            virtual ~OwnableField() = default;
             virtual std::istream& loadSave(std::istream& is);
             friend std::ostream& operator<<(std::ostream& os, const OwnableField& ownableField);
     };

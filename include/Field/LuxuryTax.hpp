@@ -5,14 +5,9 @@ namespace Fields {
     class LuxuryTax: public FinancialField {
         public:
             LuxuryTax() = default;
-            LuxuryTax(int position): FinancialField(position, 100) {}
+            explicit LuxuryTax(int position): FinancialField(position, 100) {}
+            explicit LuxuryTax(const nlohmann::json& data): FinancialField(data) {}
             TYPE getInfo() const override { return TYPE::LUXURYTAX; }
             std::unique_ptr<Field> clone() const override { return std::make_unique<LuxuryTax>(*this); }
-            ~LuxuryTax() = default;
-            friend std::istream& operator>>(std::istream& is, LuxuryTax& luxuryTax) {
-                is >> luxuryTax.position;
-                luxuryTax.income = 100;
-                return is;
-            }
     };
 }
