@@ -377,13 +377,7 @@ namespace Monopoly {
                                     }
                                 }
                             }
-                            int price = dice.first + dice.second;
-                            if (utilityCounter == 2) {
-                                price *= 10;
-                            }
-                            else if (utilityCounter == 1) {
-                                price *= 4;
-                            }
+                            int price = utility->getRent(dice.first + dice.second, utilityCounter == 2);
                             players[currentPlayer].setBalance(players[currentPlayer].getBalance() - price);
                             players[fieldOwner].setBalance(players[fieldOwner].getBalance() + price);
                         }
@@ -447,62 +441,41 @@ namespace Monopoly {
         }
 
         json data = json::parse(file);
-        std::string fieldType;
 
         for (const auto& entry : data) {
-            fieldType = entry.at("effect").at("kind");
-            if (fieldType == "ChanceField") {
-                ChanceField chanceField;
-                file >> chanceField;
-                pushField<ChanceField>(chanceField);
+            TYPE fieldType = entry.at("effect").at("kind").get<TYPE>();
+            if (fieldType == TYPE::CHANCEFIELD) {
+                pushField<ChanceField>(ChanceField(entry));
             }
-            else if (fieldType == "CommunityChestField") {
-                CommunityChestField communityChestField;
-                file >> communityChestField;
-                pushField<CommunityChestField>(communityChestField);
+            else if (fieldType == TYPE::COMMUNITYCHESTFIELD) {
+                pushField<CommunityChestField>(CommunityChestField(entry));
             }
-            else if (fieldType == "GoToJail") {
-                GoToJail goToJail;
-                file >> goToJail;
-                pushField<GoToJail>(goToJail);
+            else if (fieldType == TYPE::GOTOJAIL) {
+                pushField<GoToJail>(GoToJail(entry));
             }
-            else if (fieldType == "IncomeTax") {
-                IncomeTax incomeTax;
-                file >> incomeTax;
-                pushField<IncomeTax>(incomeTax);
+            else if (fieldType == TYPE::INCOMETAX) {
+                pushField<IncomeTax>(IncomeTax(entry));
             }
-            else if (fieldType == "Jail") {
-                Jail jail;
-                file >> jail;
-                pushField<Jail>(jail);
+            else if (fieldType == TYPE::JAIL) {
+                pushField<Jail>(Jail(entry));
             }
-            else if (fieldType == "LuxuryTax") {
-                LuxuryTax luxuryTax;
-                file >> luxuryTax;
-                pushField<LuxuryTax>(luxuryTax);
+            else if (fieldType == TYPE::LUXURYTAX) {
+                pushField<LuxuryTax>(LuxuryTax(entry));
             }
-            else if (fieldType == "Parking") {
-                Parking parking;
-                file >> parking;
-                pushField<Parking>(parking);
+            else if (fieldType == TYPE::PARKING) {
+                pushField<Parking>(Parking(entry));
             }
-            else if (fieldType == "StartField") {
-                StartField startField;
-                file >> startField;
-                pushField<StartField>(startField);
+            else if (fieldType == TYPE::STARTFIELD) {
+                pushField<StartField>(StartField(entry));
             }
-            else if (fieldType == "Station") {
-                Station station;
-                file >> station;
-                pushField<Station>(station);
+            else if (fieldType == TYPE::STATION) {
+                pushField<Station>(Station(entry));
             }
-            else if (fieldType == "street") {
+            else if (fieldType == TYPE::STREET) {
                 pushField<Street>(Street(entry));
             }
-            else if (fieldType == "Utility") {
-                Utility utility;
-                file >> utility;
-                pushField<Utility>(utility);
+            else if (fieldType == TYPE::UTILITY) {
+                pushField<Utility>(Utility(entry));
             }
             else {
                 throw (std::invalid_argument("File error: unknown fieldType attempted"));
