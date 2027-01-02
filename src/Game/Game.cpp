@@ -1,6 +1,7 @@
 #include "Game.hpp"
 #include "Logger.hpp"
 
+using nlohmann::json;
 
 namespace Monopoly {
     Game::Game(bool shuffleEventCards):
@@ -442,12 +443,14 @@ namespace Monopoly {
 
         std::ifstream file(fieldsPath);
         if (!file.good()) {
-            throw (std::invalid_argument("File error: cannot open fields.txt file"));
+            throw (std::invalid_argument("File error: cannot open " + fieldsPath + " file"));
         }
 
+        json data = json::parse(file);
         std::string fieldType;
-        while (!file.eof()) {
-            file >> fieldType;
+
+        for (const auto& entry : data) {
+            fieldType = entry.at("effect").at("kind");
             if (fieldType == "ChanceField") {
                 ChanceField chanceField;
                 file >> chanceField;
@@ -493,10 +496,8 @@ namespace Monopoly {
                 file >> station;
                 pushField<Station>(station);
             }
-            else if (fieldType == "Street") {
-                Street street;
-                file >> street;
-                pushField<Street>(street);
+            else if (fieldType == "street") {
+                pushField<Street>(Street(entry));
             }
             else if (fieldType == "Utility") {
                 Utility utility;
@@ -517,7 +518,7 @@ namespace Monopoly {
 
         std::ifstream file(eventCardsPath);
         if (!file.good()) {
-            throw (std::invalid_argument("File error: cannot open eventCards.txt file"));
+            throw (std::invalid_argument("File error: cannot open " + eventCardsPath + " file"));
         }
 
         while(!file.eof()) {

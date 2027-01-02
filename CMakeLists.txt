@@ -29,8 +29,8 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(json)
 
-add_compile_definitions(fieldsPath="${CMAKE_CURRENT_SOURCE_DIR}/data/fields.txt")
-add_compile_definitions(eventCardsPath="${CMAKE_CURRENT_SOURCE_DIR}/data/eventCards.txt")
+add_compile_definitions(fieldsPath="${CMAKE_CURRENT_SOURCE_DIR}/data/fields.json")
+add_compile_definitions(eventCardsPath="${CMAKE_CURRENT_SOURCE_DIR}/data/eventCards.json")
 add_compile_definitions(savePath="${CMAKE_CURRENT_SOURCE_DIR}/saves/save.txt")
 
 add_subdirectory(src)

@@ -8,6 +8,7 @@
 #include <memory>
 #include <fstream>
 #include <filesystem>
+#include <nlohmann/json.hpp>
 
 using namespace Fields;
 using namespace Events;
