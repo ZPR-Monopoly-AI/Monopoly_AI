@@ -93,81 +93,20 @@ TEST(GameTests, setEventCards) {
 }
 
 TEST(GameTests, setFields) {
+    using namespace Fields;
+
     Game game;
-    ASSERT_EQ(game.getFields().size(), 40);
-    std::ifstream file(fieldsPath);
-    if (!file.good()) {
-        throw (std::invalid_argument("File error! Cannot open fields.txt file! "));
+    const std::vector<fptr> gameFields = game.getFields();
+    ASSERT_EQ(gameFields.size(), 40);
+
+    for (int i = 0; i < gameFields.size(); i++) {
+        EXPECT_EQ(gameFields[i]->getPosition(), i);
     }
 
-    std::vector<fptr> fields;
-    std::string fieldType;
-    while (!file.eof()) {
-        file >> fieldType;
-        if (fieldType == "ChanceField") {
-            ChanceField chanceField;
-            file >> chanceField;
-            fields.push_back(std::make_unique<ChanceField>(chanceField));
-        }
-        else if (fieldType == "CommunityChestField") {
-            CommunityChestField communityChestField;
-            file >> communityChestField;
-            fields.push_back(std::make_unique<CommunityChestField>(communityChestField));
-        }
-        else if (fieldType == "GoToJail") {
-            GoToJail goToJail;
-            file >> goToJail;
-            fields.push_back(std::make_unique<GoToJail>(goToJail));
-        }
-        else if (fieldType == "IncomeTax") {
-            IncomeTax incomeTax;
-            file >> incomeTax;
-            fields.push_back(std::make_unique<IncomeTax>(incomeTax));
-        }
-        else if (fieldType == "Jail") {
-            Jail jail;
-            file >> jail;
-            fields.push_back(std::make_unique<Jail>(jail));
-        }
-        else if (fieldType == "LuxuryTax") {
-            LuxuryTax luxuryTax;
-            file >> luxuryTax;
-            fields.push_back(std::make_unique<LuxuryTax>(luxuryTax));
-        }
-        else if (fieldType == "Parking") {
-            Parking parking;
-            file >> parking;
-            fields.push_back(std::make_unique<Parking>(parking));
-        }
-        else if (fieldType == "StartField") {
-            StartField startField;
-            file >> startField;
-            fields.push_back(std::make_unique<StartField>(startField));
-        }
-        else if (fieldType == "Station") {
-            Station station;
-            file >> station;
-            fields.push_back(std::make_unique<Station>(station));
-        }
-        else if (fieldType == "Street") {
-            Street street;
-            file >> street;
-            fields.push_back(std::make_unique<Street>(street));
-        }
-        else if (fieldType == "Utility") {
-            Utility utility;
-            file >> utility;
-            fields.push_back(std::make_unique<Utility>(utility));
-        }
-        else {
-            throw (std::invalid_argument("File error! Corrupted fields.txt file! "));
-        }
-    }
-    ASSERT_EQ(fields.size(), game.getFields().size());
-    for (int i = 0; i < fields.size(); i++) {
-        ASSERT_EQ(game.getFields()[i]->getInfo(), fields[i]->getInfo());
-        ASSERT_EQ(game.getFields()[i]->getPosition(), fields[i]->getPosition());
-    }
+    auto* field = dynamic_cast<Street*>(gameFields[3].get());
+    ASSERT_NE(field, nullptr);
+    EXPECT_EQ(field->getName(), "Stalowa");
+    EXPECT_EQ(field->getColor(), Color::Brown);
 }
 
 TEST(GameTests, AddPlayer) {

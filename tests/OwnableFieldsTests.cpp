@@ -74,9 +74,26 @@ TEST(StreetTests, StreetHouses) {
 }
 
 TEST(StreetTests, StreetInputConstructor) {
-    Street street;
-    std::istringstream iss("9 120 8 40 100 300 450 600 Lightblue Targowa");
-    iss >> street;
+    const nlohmann::json data = nlohmann::json::parse(R"({
+        "fieldId": 9,
+        "effect": {
+            "kind": "street",
+            "name": "Targowa",
+            "purchasePrice": 120,
+            "trespassingFee": 8,
+            "rents": [
+                40,
+                100,
+                300,
+                450,
+                600
+            ],
+            "color": "Lightblue"
+        }
+    })");
+
+    Street street(data);
+
     ASSERT_EQ(street.getPosition(), 9);
     ASSERT_EQ(street.getPurchasePrice(), 120);
     ASSERT_EQ(street.getRent(), 8);
@@ -133,9 +150,18 @@ TEST(StationTests, StationMortgageAndPurchase) {
 }
 
 TEST(StationTests, StationInputConstructor) {
-    Station station;
-    std::istringstream iss("5 Dworzec Zachodni");
-    iss >> station;
+    const nlohmann::json data = nlohmann::json::parse(R"({
+        "fieldId": 5,
+        "effect": {
+            "kind": "station",
+            "name": "Dworzec Zachodni",
+            "purchasePrice": 200,
+            "trespassingFee": 50
+        }
+    })");
+
+    Station station(data);
+
     ASSERT_EQ(station.getPosition(), 5);
     ASSERT_EQ(station.getName(), "Dworzec Zachodni");
     ASSERT_EQ(station.getInfo(), TYPE::STATION);
@@ -149,7 +175,7 @@ TEST(UtilityTests, UtilityConstructor) {
     ASSERT_EQ(utility.getName(), "Wodociągi");
     ASSERT_EQ(utility.getInfo(), TYPE::UTILITY);
     ASSERT_EQ(utility.getPurchasePrice(), 150);
-    ASSERT_EQ(utility.getRent(6), 24);
+    ASSERT_EQ(utility.getRent(6, false), 24);
 }
 
 TEST(UtilityTests, UtilityMortgageAndPurchase) {
@@ -168,12 +194,22 @@ TEST(UtilityTests, UtilityMortgageAndPurchase) {
 }
 
 TEST(UtilityTests, UtilityInputConstructor) {
-    Utility utility;
-    std::istringstream iss("12 Elektrownia");
-    iss >> utility;
+    const nlohmann::json data = nlohmann::json::parse(R"({
+        "fieldId": 12,
+        "effect": {
+            "kind": "utility",
+            "name": "Elektrownia",
+            "purchasePrice": 150,
+            "trespassingFee": 4
+        }
+    })");
+
+    Utility utility(data);
+
     ASSERT_EQ(utility.getPosition(), 12);
     ASSERT_EQ(utility.getName(), "Elektrownia");
     ASSERT_EQ(utility.getInfo(), TYPE::UTILITY);
     ASSERT_EQ(utility.getPurchasePrice(), 150);
-    ASSERT_EQ(utility.getRent(12), 48);
+    ASSERT_EQ(utility.getRent(12, false), 48);
+    ASSERT_EQ(utility.getRent(12, true), 120);
 }
