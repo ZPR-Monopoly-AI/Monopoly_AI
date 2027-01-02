@@ -14,7 +14,7 @@ namespace Fields {
             size_t owner = 0;
         public:
             OwnableField() = default;
-            OwnableField(int position, const std::string &name, int purchasePrice, int trespassingFee)
+            OwnableField(int position, const std::string &name, int purchasePrice, int trespassingFee = 0)
                 : Field(position), name(name), purchasePrice(purchasePrice), trespassingFee(trespassingFee) {}
             std::string getName() const { return name; }
             int getPurchasePrice() const { return purchasePrice; }

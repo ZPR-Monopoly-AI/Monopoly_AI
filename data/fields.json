@@ -55,7 +55,8 @@
         "fieldId": 5,
         "effect": {
             "kind": "station",
-            "name": "Dworzec Zachodni"
+            "name": "Dworzec Zachodni",
+            "purchasePrice": 200
         }
     },
     {
@@ -142,7 +143,8 @@
         "fieldId": 12,
         "effect": {
             "kind": "utility",
-            "name": "Elektrownia"
+            "name": "Elektrownia",
+            "purchasePrice": 150
         }
     },
     {
@@ -183,7 +185,8 @@
         "fieldId": 15,
         "effect": {
             "kind": "station",
-            "name": "Dworzec Gdański"
+            "name": "Dworzec Gdański",
+            "purchasePrice": 200
         }
     },
     {
@@ -310,7 +313,8 @@
         "fieldId": 25,
         "effect": {
             "kind": "station",
-            "name": "Dworzec Wschodni"
+            "name": "Dworzec Wschodni",
+            "purchasePrice": 200
         }
     },
     {
@@ -351,7 +355,8 @@
         "fieldId": 28,
         "effect": {
             "kind": "utility",
-            "name": "Wodociągi"
+            "name": "Wodociągi",
+            "purchasePrice": 150
         }
     },
     {
@@ -438,7 +443,8 @@
         "fieldId": 35,
         "effect": {
             "kind": "station",
-            "name": "Dworzec Centralny"
+            "name": "Dworzec Centralny",
+            "purchasePrice": 200
         }
     },
     {
