@@ -1,6 +1,5 @@
 #pragma once
 #include "OwnableField.hpp"
-#include <nlohmann/json.hpp>
 
 namespace Fields {
     enum class Color {

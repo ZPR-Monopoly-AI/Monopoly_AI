@@ -14,12 +14,13 @@ namespace Fields {
             housesRent[5] = fifthHouseRent;
         }
 
-    Street::Street(const nlohmann::json& data): OwnableField(data.at("fieldId").get<int>(), data.at("effect").at("name").get<std::string>(), data.at("effect").at("purchasePrice").get<int>(), data.at("effect").at("rents").at(0).get<int>()) {
+    Street::Street(const nlohmann::json& data): OwnableField(data) {
         color = data.at("effect").at("color").get<Color>();
         const auto& rents = data.at("effect").at("rents");
         for (int i = 0; i < Capacity; i++) {
             housesRent[i] = rents.at(i).get<int>();
         }
+        trespassingFee = housesRent[0];
     }
 
     int Street::purchaseHouse() {

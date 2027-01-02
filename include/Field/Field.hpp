@@ -1,6 +1,7 @@
 #pragma once
 #include <iostream>
 #include <memory>
+#include <nlohmann/json.hpp>
 
 namespace Fields {
     enum class TYPE {
@@ -23,6 +24,7 @@ namespace Fields {
         public:
             Field() = default;
             Field(int position): position(position) {}
+            explicit Field(const nlohmann::json& data): position(data.at("fieldId").get<int>()) {}
             int getPosition() { return position; }
             virtual TYPE getInfo() const = 0;
             virtual std::unique_ptr<Field> clone() const = 0;
