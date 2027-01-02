@@ -17,10 +17,10 @@ namespace Fields {
     Street::Street(const nlohmann::json& data): OwnableField(data) {
         color = data.at("effect").at("color").get<Color>();
         const auto& rents = data.at("effect").at("rents");
-        for (int i = 0; i < Capacity; i++) {
+        housesRent[0] = trespassingFee;
+        for (int i = 1; i < Capacity; i++) {
             housesRent[i] = rents.at(i).get<int>();
         }
-        trespassingFee = housesRent[0];
     }
 
     int Street::purchaseHouse() {
